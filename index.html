@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Portafolio Personal</title>
+    <link rel="stylesheet" href="style.css" />
+    <!-- Fuentes: Syne para display (carácter editorial) + DM Sans para cuerpo (limpio y moderno) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap"
+        rel="stylesheet" />
+</head>
+
+<body>
+
+    <!-- ============================================================
+       HEADER: Barra de navegación fija con logo y enlaces
+       Permanece visible al hacer scroll (position: sticky)
+  ============================================================ -->
+    <header class="header">
+        <div class="header-inner">
+
+            <!-- Logo: placeholder visual cuadrado de 50×50 -->
+            <a href="#inicio" class="logo" aria-label="Ir al inicio">
+                <div class="logo-box">
+                    <span class="logo-letter"><img src="img/Kunturi.png" alt=""></span>
+                </div>
+                <span class="logo-text">Kunturi</span>
+            </a>
+
+            <!-- Navegación principal: enlaces que desplazan hacia cada sección -->
+            <nav class="nav" aria-label="Navegación principal">
+                <a href="#inicio" class="nav-link">Inicio</a>
+                <a href="#sobre-mi" class="nav-link">Sobre mí</a>
+                <a href="#proyectos" class="nav-link">Proyectos</a>
+                <a href="#contacto" class="nav-link">Contacto</a>
+                <a href="#contacto" class="nav-cta">Contáctame</a>
+            </nav>
+
+            <!-- Botón hamburguesa visible solo en móvil -->
+            <button class="nav-toggle" aria-label="Abrir menú" onclick="toggleMenu()">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+
+        <!-- Menú móvil desplegable -->
+        <nav class="nav-mobile" id="navMobile" aria-label="Navegación móvil">
+            <a href="#inicio" class="nav-link" onclick="toggleMenu()">Inicio</a>
+            <a href="#sobre-mi" class="nav-link" onclick="toggleMenu()">Sobre mí</a>
+            <a href="#proyectos" class="nav-link" onclick="toggleMenu()">Proyectos</a>
+            <a href="#contacto" class="nav-link" onclick="toggleMenu()">Contacto</a>
+        </nav>
+    </header>
+
+
+    <main>
+
+        <!-- ============================================================
+         SECCIÓN HERO (#inicio): Primera impresión del visitante
+         Dos columnas con Flexbox: texto a la izquierda, foto a la derecha
+         Fondo claro con acento para generar energía visual
+    ============================================================ -->
+        <section class="hero" id="inicio">
+
+            <!-- Etiqueta decorativa flotante sobre el título -->
+            <div class="hero-badge">✦ Disponible para proyectos</div>
+
+            <div class="hero-inner">
+
+                <!-- Columna izquierda: texto principal y botón de llamada a la acción -->
+                <div class="hero-text">
+                    <h1 class="hero-title">
+                        Hola, soy<br />
+                        <span class="hero-name">Sebastián Celin</span>
+                    </h1>
+                    <p class="hero-subtitle">Multimedia &amp; Producción Audiovisual</p>
+                    <p class="hero-desc">
+                        Especialista en producción multimedia. Bajo el sello de <strong>Kunturi</strong>, diseño experiencias visuales
+                        que comunican, impactan y perduran en el tiempo.
+                    </p>
+                    <div class="hero-actions">
+                        <a href="#proyectos" class="btn btn-primary">Ver proyectos</a>
+                        <a href="#sobre-mi" class="btn btn-ghost">Sobre mí →</a>
+                    </div>
+
+                    <!-- Indicadores numéricos de experiencia -->
+                    <div class="hero-stats">
+                        <div class="stat">
+                            <span class="stat-num">+20</span>
+                            <span class="stat-label">Proyectos</span>
+                        </div>
+                        <div class="stat-divider"></div>
+                        <div class="stat">
+                            <span class="stat-num">2</span>
+                            <span class="stat-label">Años exp.</span>
+                        </div>
+                        <div class="stat-divider"></div>
+                        <div class="stat">
+                            <span class="stat-num">18</span>
+                            <span class="stat-label">Clientes</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Columna derecha: foto de perfil circular con decoraciones -->
+                <div class="hero-image-wrap">
+                    <!-- Círculo decorativo de fondo (efecto anillo) -->
+                    <div class="hero-ring"></div>
+                    <!-- Foto circular obtenida de picsum.photos (400×400) -->
+                    <img src="img/perfil.jpg" alt="Foto de perfil de Alex Rivera" class="hero-photo" width="400"
+                        height="400" />
+                    <!-- Tarjeta flotante que refuerza la propuesta de valor -->
+                    <div class="hero-float-card">
+                        <span class="hero-float-icon">🎬</span>
+                        <div>
+                            <strong>Productor Creativo</strong>
+                            <p>Storytelling visual</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Indicador de scroll animado -->
+            <div class="scroll-hint" aria-hidden="true">
+                <span>scroll</span>
+                <div class="scroll-line"></div>
+            </div>
+        </section>
+
+
+        <!-- ============================================================
+         SECCIÓN SOBRE MÍ: Breve presentación personal
+    ============================================================ -->
+        <section class="about" id="sobre-mi">
+            <div class="section-inner">
+                <div class="section-label">— Sobre mí</div>
+                <div class="about-grid">
+                    <div class="about-text">
+                        <h2 class="section-title">Creativo con visión<br /><em>y propósito</em></h2>
+                        <p>
+                            Combino técnica y estética para
+                            transformar ideas en experiencias visuales. Especialista en branding, motion graphics,
+                            ilustración y fotografía, enfoco mi trabajo en la síntesis minimalista y la narrativa
+                            cuidada.
+                        </p>
+                        <p>
+                            En cada proyecto, mi objetivo es elevar la comunicación visual mediante el rigor técnico y
+                            un enfoque estratégico. Formado en la UPEC, apuesto por el diseño que no solo comunica, sino
+                            que trasciende.
+                        </p>
+                        <a href="#contacto" class="btn btn-primary">Trabajemos juntos</a>
+                    </div>
+                    <div class="about-tags">
+                        <span class="tag">After Effects</span>
+                        <span class="tag">Premiere Pro</span>
+                        <span class="tag">Davinci Resolve</span>
+                        <span class="tag">Motion Graphics</span>
+                        <span class="tag">Color Grading</span>
+                        <span class="tag">Sound Design</span>
+                        <span class="tag">Fotografía</span>
+                        <span class="tag">Dirección</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ============================================================
+         SECCIÓN PROYECTOS: Galería de trabajos en tarjetas
+         Tres tarjetas por fila usando CSS Grid (más robusto que Flexbox
+         para grillas de contenido fijo)
+    ============================================================ -->
+        <section class="projects" id="proyectos">
+            <div class="section-inner">
+
+                <div class="section-header">
+                    <div class="section-label">— Proyectos</div>
+                    <h2 class="section-title">Mis trabajos<br /><em>recientes</em></h2>
+                    <p class="section-desc">
+                        Proyectos seleccionados. Donde la técnica se encuentra con el concepto.
+                    </p>
+                </div>
+
+                <!-- Grid de 3 tarjetas de proyecto -->
+                <div class="projects-grid">
+
+                    <!-- Tarjeta 1 -->
+                    <article class="project-card">
+                        <div class="card-image-wrap">
+                            <!-- Imagen de proyecto 350×250 desde picsum -->
+                            <img src="img/photo.png" alt="Proyecto Documental Urbano" class="card-img" width="350"
+                                height="250" />
+                            <div class="card-overlay">
+                                <a href="#" class="card-overlay-btn">Ver proyecto →</a>
+                            </div>
+                            <span class="card-badge">Documental</span>
+                        </div>
+                        <div class="card-body">
+                            <h3 class="card-title">Documental Urbano</h3>
+                            <p class="card-desc">
+                                El pulso de la ciudad: registros visuales sobre la esencia urbana.
+                            </p>
+                            <div class="card-meta">
+                                <span>2025</span>
+                                <span>•</span>
+                                <span>Video</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Tarjeta 2 -->
+                    <article class="project-card project-card--featured">
+                        <div class="card-image-wrap">
+                            <img src="img/img11.jpg" alt="Campaña Publicitaria" class="card-img" width="350"
+                                height="250" />
+                            <div class="card-overlay">
+                                <a href="#" class="card-overlay-btn">Ver proyecto →</a>
+                            </div>
+                            <span class="card-badge card-badge--accent">Destacado</span>
+                        </div>
+                        <div class="card-body">
+                            <h3 class="card-title">Campaña Publicitaria</h3>
+                            <p class="card-desc">
+                                Absolute captura la intensidad de las sombras y el
+                                brillo inesperado. Define tu presencia.
+                            </p>
+                            <div class="card-meta">
+                                <span>2025</span>
+                                <span>•</span>
+                                <span>Publicidad</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Tarjeta 3 -->
+                    <article class="project-card">
+                        <div class="card-image-wrap">
+                            <img src="img/remons.png" alt="Motion Graphics Corporativo" class="card-img" width="350"
+                                height="250" />
+                            <div class="card-overlay">
+                                <a href="#" class="card-overlay-btn">Ver proyecto →</a>
+                            </div>
+                            <span class="card-badge">Motion</span>
+                        </div>
+                        <div class="card-body">
+                            <h3 class="card-title">Motion Graphics</h3>
+                            <p class="card-desc">
+                                Remons:Una pieza que fusiona ritmo, precisión y fluidez
+                                visual para elevar la marca..
+                            </p>
+                            <div class="card-meta">
+                                <span>2026</span>
+                                <span>•</span>
+                                <span>Animación</span>
+                            </div>
+                        </div>
+                    </article>
+
+                </div><!-- /projects-grid -->
+
+                <div class="projects-footer">
+                    <a href="#" class="btn btn-outline">Ver todos los proyectos →</a>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- ============================================================
+         SECCIÓN HABILIDADES: Cuatro tarjetas en fila con Flexbox
+         Fondo alternado para diferenciar visualmente de la sección anterior
+    ============================================================ -->
+        <section class="skills" id="habilidades">
+            <div class="section-inner">
+
+                <div class="section-header">
+                    <div class="section-label">— Habilidades</div>
+                    <h2 class="section-title">Lo que<br /><em>domino</em></h2>
+                </div>
+
+                <!-- Cuatro tarjetas de habilidades en fila -->
+                <div class="skills-grid">
+
+                    <div class="skill-card">
+                        <div class="skill-icon">🎬</div>
+                        <h3 class="skill-name">Producción Video</h3>
+                        <p class="skill-desc">
+                            Narrativa visual de alto impacto. Especialista en filmación, iluminación y dirección de
+                            escena.
+                        </p>
+                        <div class="skill-bar">
+                            <div class="skill-fill" style="width: 92%"></div>
+                        </div>
+                        <span class="skill-pct">92%</span>
+                    </div>
+
+                    <div class="skill-card">
+                        <div class="skill-icon">🎨</div>
+                        <h3 class="skill-name">Diseño Gráfico</h3>
+                        <p class="skill-desc">
+                            Síntesis visual y composición. Transformo conceptos en identidades gráficas coherentes y de
+                            estética impecable.
+                        </p>
+                        <div class="skill-bar">
+                            <div class="skill-fill" style="width: 88%"></div>
+                        </div>
+                        <span class="skill-pct">88%</span>
+                    </div>
+
+                    <div class="skill-card">
+                        <div class="skill-icon">🎵</div>
+                        <h3 class="skill-name">Diseño Sonoro</h3>
+                        <p class="skill-desc">
+                            Atmósfera, ritmo y profundidad. Producción de paisajes sonoros, mezcla y musicalización para
+                            contenido.
+                        </p>
+                        <div class="skill-bar">
+                            <div class="skill-fill" style="width: 78%"></div>
+                        </div>
+                        <span class="skill-pct">78%</span>
+                    </div>
+
+                    <div class="skill-card">
+                        <div class="skill-icon">✦</div>
+                        <h3 class="skill-name">Motion Graphics</h3>
+                        <p class="skill-desc">
+                            Movimiento estratégico. Animación 2D y gráficos dinámicos que dan vida a ideas complejas.
+                        </p>
+                        <div class="skill-bar">
+                            <div class="skill-fill" style="width: 85%"></div>
+                        </div>
+                        <span class="skill-pct">85%</span>
+                    </div>
+
+                </div><!-- /skills-grid -->
+            </div>
+        </section>
+
+
+        <!-- ============================================================
+         SECCIÓN CONTACTO: Llamada a la acción + formulario
+         Dos columnas con Flexbox: texto motivacional izquierda, form derecha
+    ============================================================ -->
+        <section class="contact" id="contacto">
+            <div class="section-inner">
+                <div class="contact-grid">
+
+                    <!-- Columna izquierda: texto de llamada a la acción -->
+                    <div class="contact-text">
+                        <div class="section-label">— Contacto</div>
+                        <h2 class="contact-title">¿Tienes un<br />proyecto<br /><em>en mente?</em></h2>
+                        <p class="contact-desc">
+                            Estoy listo para materializar tus ideas. Escríbeme y exploremos cómo podemos elevar tu
+                            próximo proyecto a otro nivel. Iniciemos una conversación hoy mismo.
+                        </p>
+                        <div class="contact-info">
+                            <div class="contact-item">
+                                <span class="contact-icon">📧</span>
+                                <span>arlincelin@gmail.com</span>
+                            </div>
+                            <div class="contact-item">
+                                <span class="contact-icon">📍</span>
+                                <span>Tulcán, Ecuador</span>
+                            </div>
+                            <div class="contact-item">
+                                <span class="contact-icon">⏱</span>
+                                <span>Respuesta en 24h</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Columna derecha: formulario de contacto con inputs estilizados -->
+                    <div class="contact-form-wrap">
+                        <form class="contact-form" onsubmit="handleSubmit(event)" novalidate>
+
+                            <div class="form-group">
+                                <label for="nombre" class="form-label">Nombre completo</label>
+                                <input type="text" id="nombre" name="nombre" class="form-input"
+                                    placeholder="Tu nombre aquí" required />
+                            </div>
+
+                            <div class="form-group">
+                                <label for="correo" class="form-label">Correo electrónico</label>
+                                <input type="email" id="correo" name="correo" class="form-input"
+                                    placeholder="tu@email.com" required />
+                            </div>
+
+                            <div class="form-group">
+                                <label for="mensaje" class="form-label">Tu mensaje</label>
+                                <textarea id="mensaje" name="mensaje" class="form-input form-textarea"
+                                    placeholder="Cuéntame sobre tu proyecto..." rows="5" required></textarea>
+                            </div>
+
+                            <!-- Botón de envío con estado de carga -->
+                            <button type="submit" class="btn btn-primary btn-full" id="submitBtn">
+                                <span class="btn-text">Enviar mensaje</span>
+                                <span class="btn-icon">→</span>
+                            </button>
+
+                            <!-- Mensaje de confirmación (oculto hasta envío) -->
+                            <div class="form-success" id="formSuccess" aria-live="polite">
+                                ✓ ¡Mensaje enviado! Te responderé pronto.
+                            </div>
+
+                        </form>
+                    </div>
+
+                </div><!-- /contact-grid -->
+            </div>
+        </section>
+
+    </main>
+
+
+    <!-- ============================================================
+       FOOTER: Pie de página con copyright y redes sociales
+       Fondo oscuro (color principal) para cerrar visualmente la página
+  ============================================================ -->
+    <footer class="footer">
+        <div class="footer-inner">
+
+            <!-- Logo y descripción corta -->
+            <div class="footer-brand">
+                <div class="footer-logo">
+                    <div class="logo-box logo-box--sm"><img src="img/Kunturi.png" alt=""></div>
+                    <span>Kunturi</span>
+                </div>
+                <p class="footer-tagline">
+                    Multimedia & Producción Audiovisual.<br />
+                    Creando visualmente, narrando con propósito.
+                </p>
+            </div>
+
+            <!-- Separador visual -->
+            <div class="footer-divider"></div>
+
+            <!-- Sección inferior: copyright + redes sociales en fila horizontal -->
+            <div class="footer-bottom">
+                <p class="footer-copy">
+                    &copy; 2026 Sebastián Celin — Todos los derechos reservados.
+                </p>
+
+                <!-- Íconos de redes sociales con texto (accesibles sin iconos externos) -->
+                <nav class="social-links" aria-label="Redes sociales">
+                    <a href="www.linkedin.com/in/arlin-celin-0a3377349" target="_blank" class="social-link"
+                        aria-label="LinkedIn">
+                        <span class="social-icon">in</span>
+                        <span>LinkedIn</span>
+                    </a>
+                    <a href="https://www.instagram.com/arlin_d.mira?igsh=YWg2Y3VxbXlteGxq" target="_blank"
+                        class="social-link" aria-label="Instagram">
+                        <span class="social-icon">ig</span>
+                        <span>Instagram</span>
+                    </a>
+                    <a href="https://github.com/arlincondor" target="_blank" class="social-link" aria-label="GitHub">
+                        <span class="social-icon">gh</span>
+                        <span>GitHub</span>
+                    </a>
+                    <a href="https://www.behance.net/sebastincelin" target="_blank" class="social-link"
+                        aria-label="Behance">
+                        <span class="social-icon">be</span>
+                        <span>Behance</span>
+                    </a>
+                </nav>
+            </div>
+
+        </div><!-- /footer-inner -->
+    </footer>
+
+
+    <!-- ============================================================
+       SCRIPTS: Funciones de interactividad mínimas
+  ============================================================ -->
+    <script>
+        /* Menú hamburguesa en móvil: alterna la clase 'open' en el nav */
+        function toggleMenu() {
+            document.getElementById('navMobile').classList.toggle('open');
+        }
+
+        /* Simulación de envío de formulario: muestra mensaje de éxito */
+        function handleSubmit(e) {
+            e.preventDefault();
+            const btn = document.getElementById('submitBtn');
+            const success = document.getElementById('formSuccess');
+            btn.disabled = true;
+            btn.querySelector('.btn-text').textContent = 'Enviando...';
+            setTimeout(() => {
+                btn.style.display = 'none';
+                success.classList.add('visible');
+            }, 1200);
+        }
+
+        /* Animación de entrada al hacer scroll (Intersection Observer) */
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(el => {
+                if (el.isIntersecting) {
+                    el.target.classList.add('visible');
+                    observer.unobserve(el.target);
+                }
+            });
+        }, { threshold: 0.12 });
+
+        document.querySelectorAll(
+            '.project-card, .skill-card, .hero-stats .stat, .about-tags .tag'
+        ).forEach(el => observer.observe(el));
+
+        /* Header: agrega sombra al hacer scroll hacia abajo */
+        window.addEventListener('scroll', () => {
+            document.querySelector('.header').classList.toggle(
+                'scrolled', window.scrollY > 40
+            );
+        });
+    </script>
+
+</body>
+
+</html>

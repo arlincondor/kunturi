@@ -1,0 +1,1302 @@
+/* ============================================================
+   RESET & BASE
+   Elimina estilos por defecto del navegador para partir de cero
+   y garantizar consistencia entre diferentes navegadores
+============================================================ */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 300;
+  line-height: 1.7;
+  color: #1a1a1a;
+  background-color: #faf9f6;
+  overflow-x: hidden;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+ul, ol {
+  list-style: none;
+}
+
+button {
+  border: none;
+  background: none;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+
+/* ============================================================
+   TIPOGRAFÍA GLOBAL
+   Syne: display fuerte con personalidad editorial
+   DM Sans: cuerpo limpio y fácil de leer
+============================================================ */
+h1, h2, h3, h4 {
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+em {
+  font-style: italic;
+  color: #D68C00;
+}
+
+
+/* ============================================================
+   SISTEMA DE BOTONES
+   Tres variantes: primary (sólido), ghost (borde) y outline
+   Todos incluyen transición suave y efecto de elevación al hover
+============================================================ */
+
+/* Estilos base compartidos por todos los botones */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 28px;
+  border-radius: 50px;
+  font-family: 'Syne', sans-serif;
+  font-weight: 600;
+  font-size: 0.9rem;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1),
+              box-shadow 0.25s ease,
+              background-color 0.2s ease,
+              color 0.2s ease;
+  white-space: nowrap;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Efecto shimmer al hover usando pseudo-elemento */
+.btn::after {
+  content: '';
+  position: absolute;
+  top: 0; left: -100%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.25), transparent);
+  transition: left 0.5s ease;
+}
+.btn:hover::after {
+  left: 150%;
+}
+
+/* Botón principal: fondo oscuro con acento dorado al hover */
+.btn-primary {
+  background-color: #1a1a1a;
+  color: #faf9f6;
+  box-shadow: 0 4px 20px rgba(26,26,26,0.15);
+}
+.btn-primary:hover {
+  background-color: #D68C00;
+  color: #1a1a1a;
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px rgba(214,140,0,0.35);
+}
+.btn-primary:active {
+  transform: translateY(-1px);
+}
+
+/* Botón fantasma: solo borde, se rellena al hover */
+.btn-ghost {
+  background-color: transparent;
+  color: #1a1a1a;
+  border: 2px solid rgba(26,26,26,0.25);
+}
+.btn-ghost:hover {
+  background-color: #1a1a1a;
+  color: #faf9f6;
+  border-color: #1a1a1a;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(26,26,26,0.2);
+}
+
+/* Botón outline: borde dorado, para secciones oscuras */
+.btn-outline {
+  background-color: transparent;
+  color: #1a1a1a;
+  border: 2px solid #D68C00;
+}
+.btn-outline:hover {
+  background-color: #D68C00;
+  color: #1a1a1a;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(214,140,0,0.3);
+}
+
+/* Botón que ocupa todo el ancho del contenedor (en formulario) */
+.btn-full {
+  width: 100%;
+  justify-content: center;
+}
+
+
+/* ============================================================
+   ELEMENTOS REUTILIZABLES DE SECCIÓN
+   Etiqueta pequeña, título y descripción usados en varias secciones
+============================================================ */
+
+/* Etiqueta de categoría de sección (pequeña, mayúsculas) */
+.section-label {
+  font-family: 'Syne', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #D68C00;
+  margin-bottom: 16px;
+}
+
+/* Título grande de sección con tamaño fluido */
+.section-title {
+  font-size: clamp(2rem, 4vw, 3rem);
+  color: #1a1a1a;
+  margin-bottom: 20px;
+}
+
+/* Descripción bajo el título de sección */
+.section-desc {
+  font-size: 1rem;
+  color: #666;
+  max-width: 480px;
+}
+
+/* Cabecera de sección con texto alineado a la izquierda */
+.section-header {
+  margin-bottom: 60px;
+}
+
+/* Contenedor interno que limita el ancho y centra el contenido */
+.section-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 40px;
+}
+
+
+/* ============================================================
+   HEADER / NAVEGACIÓN
+   Fondo principal oscuro (#000000), sticky para mantenerse visible
+   al hacer scroll. Altura y padding cuidadosamente calibrados.
+============================================================ */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: #000000;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  transition: box-shadow 0.3s ease;
+}
+
+/* Sombra que aparece al hacer scroll */
+.header.scrolled {
+  box-shadow: 0 4px 30px rgba(0,0,0,0.4);
+}
+
+/* Fila interior del header: logo a la izquierda, nav a la derecha */
+.header-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 40px;
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Logo: flex horizontal con caja cuadrada y texto */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  transition: opacity 0.2s ease;
+}
+.logo:hover {
+  opacity: 0.8;
+}
+
+/* Caja cuadrada 50×50 que actúa como placeholder de logo */
+.logo-box {
+  width: 50px;
+  height: 50px;
+  background-color: #D68C00;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.logo:hover .logo-box {
+  transform: rotate(-8deg) scale(1.1);
+}
+
+/* Letra dentro del logo */
+.logo-letter {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 1.4rem;
+  color: #000000;
+}
+
+/* Texto del logo junto a la caja */
+.logo-text {
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: #faf9f6;
+  letter-spacing: -0.01em;
+}
+
+/* Navegación: fila de enlaces + botón CTA */
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Enlace de navegación individual */
+.nav-link {
+  font-family: 'Syne', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: rgba(255,255,255,0.65);
+  padding: 8px 14px;
+  border-radius: 6px;
+  transition: color 0.2s ease, background-color 0.2s ease;
+  letter-spacing: 0.02em;
+}
+.nav-link:hover {
+  color: #faf9f6;
+  background-color: rgba(255,255,255,0.08);
+}
+
+/* Botón CTA del header (diferenciado del resto de enlaces) */
+.nav-cta {
+  font-family: 'Syne', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #000000;
+  background-color: #D68C00;
+  padding: 8px 20px;
+  border-radius: 50px;
+  margin-left: 12px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+.nav-cta:hover {
+  background-color: #f0a000;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(214,140,0,0.4);
+}
+
+/* Botón hamburguesa: visible solo en pantallas pequeñas */
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  padding: 8px;
+  cursor: pointer;
+}
+.nav-toggle span {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background-color: #faf9f6;
+  border-radius: 2px;
+  transition: transform 0.3s ease;
+}
+
+/* Menú móvil desplegable (oculto por defecto) */
+.nav-mobile {
+  display: none;
+  flex-direction: column;
+  background-color: #111;
+  padding: 16px 40px 24px;
+  gap: 4px;
+  border-top: 1px solid rgba(255,255,255,0.06);
+}
+.nav-mobile.open {
+  display: flex;
+}
+.nav-mobile .nav-link {
+  font-size: 1rem;
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+
+
+/* ============================================================
+   SECCIÓN HERO
+   Fondo crema claro (#faf9f6) con acento de color.
+   Dos columnas: texto izquierda, imagen derecha.
+   Padding generoso para respiro visual.
+============================================================ */
+.hero {
+  background-color: #faf9f6;
+  padding: 60px 0 80px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Patrón de puntos decorativo de fondo (no interfiere con el texto) */
+.hero::before {
+  content: '';
+  position: absolute;
+  top: 0; right: 0;
+  width: 50%;
+  height: 100%;
+  background-image: radial-gradient(#D68C00 1px, transparent 1px);
+  background-size: 28px 28px;
+  opacity: 0.06;
+  pointer-events: none;
+}
+
+/* Etiqueta flotante "Disponible para proyectos" */
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background-color: rgba(214,140,0,0.1);
+  color: #D68C00;
+  font-family: 'Syne', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  padding: 8px 18px;
+  border-radius: 50px;
+  border: 1px solid rgba(214,140,0,0.25);
+  max-width: 1200px;
+  margin: 0 auto 40px;
+  padding-left: 40px;
+  display: block;
+  width: fit-content;
+  padding: 8px 18px;
+  margin: 0 40px 40px;
+}
+
+/* Contenedor flex de dos columnas del hero */
+.hero-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 40px;
+  display: flex;
+  align-items: center;
+  gap: 80px;
+}
+
+/* Columna de texto (izquierda): ocupa 55% del espacio */
+.hero-text {
+  flex: 0 0 55%;
+}
+
+/* Título principal: tamaño muy grande para impacto visual */
+.hero-title {
+  font-size: clamp(2.8rem, 5vw, 4.5rem);
+  color: #1a1a1a;
+  margin-bottom: 8px;
+  font-weight: 800;
+}
+
+/* Nombre destacado con color de acento */
+.hero-name {
+  color: #D68C00;
+  display: block;
+}
+
+/* Subtítulo de especialidad */
+.hero-subtitle {
+  font-family: 'Syne', sans-serif;
+  font-size: 1rem;
+  font-weight: 500;
+  color: #0200D6;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 24px;
+}
+
+/* Descripción breve bajo el subtítulo */
+.hero-desc {
+  font-size: 1.05rem;
+  color: #555;
+  max-width: 440px;
+  margin-bottom: 36px;
+  line-height: 1.75;
+}
+
+/* Fila de botones de acción */
+.hero-actions {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 48px;
+}
+
+/* Estadísticas numéricas en fila horizontal */
+.hero-stats {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+/* Número grande de cada estadística */
+.stat-num {
+  display: block;
+  font-family: 'Syne', sans-serif;
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: #1a1a1a;
+}
+
+/* Etiqueta de la estadística */
+.stat-label {
+  display: block;
+  font-size: 0.75rem;
+  color: #888;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+/* Línea divisora entre estadísticas */
+.stat-divider {
+  width: 1px;
+  height: 40px;
+  background-color: rgba(26,26,26,0.15);
+}
+
+/* Columna derecha del hero: imagen y decoraciones */
+.hero-image-wrap {
+  flex: 1;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Anillo circular decorativo detrás de la foto */
+.hero-ring {
+  position: absolute;
+  width: 420px;
+  height: 420px;
+  border-radius: 50%;
+  border: 2px dashed rgba(214,140,0,0.3);
+  animation: spin 25s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Foto de perfil circular: border + sombra para profundidad */
+.hero-photo {
+  width: 340px;
+  height: 340px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 6px solid #faf9f6;
+  box-shadow: 0 20px 60px rgba(26,26,26,0.2), 0 0 0 2px rgba(214,140,0,0.4);
+  position: relative;
+  z-index: 1;
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.hero-photo:hover {
+  transform: scale(1.03);
+}
+
+/* Tarjeta flotante sobre la foto con dato adicional */
+.hero-float-card {
+  position: absolute;
+  bottom: 20px;
+  left: -20px;
+  background-color: #ffffff;
+  border-radius: 16px;
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.12);
+  border: 1px solid rgba(0,0,0,0.05);
+  z-index: 2;
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+.hero-float-icon {
+  font-size: 1.6rem;
+}
+.hero-float-card strong {
+  display: block;
+  font-family: 'Syne', sans-serif;
+  font-size: 0.85rem;
+  color: #1a1a1a;
+}
+.hero-float-card p {
+  font-size: 0.75rem;
+  color: #888;
+  margin: 0;
+}
+
+/* Indicador de scroll animado en la parte inferior del hero */
+.scroll-hint {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: 1200px;
+  margin: 60px auto 0;
+  padding: 0 40px;
+  font-size: 0.7rem;
+  color: #aaa;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.scroll-line {
+  width: 60px;
+  height: 1px;
+  background-color: #aaa;
+  position: relative;
+  overflow: hidden;
+}
+.scroll-line::after {
+  content: '';
+  position: absolute;
+  top: 0; left: -100%;
+  width: 100%;
+  height: 100%;
+  background-color: #D68C00;
+  animation: scan 2s ease infinite;
+}
+@keyframes scan {
+  to { left: 100%; }
+}
+
+
+/* ============================================================
+   SECCIÓN SOBRE MÍ
+   Fondo blanco puro, grid de dos columnas: texto + tags de habilidades
+============================================================ */
+.about {
+  background-color: #ffffff;
+  padding: 100px 0;
+}
+
+/* Grid asimétrico: texto ocupa más espacio que los tags */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+
+.about-text p {
+  color: #555;
+  margin-bottom: 20px;
+  font-size: 1.05rem;
+}
+.about-text .btn {
+  margin-top: 12px;
+}
+
+/* Contenedor de etiquetas de habilidades en nube de tags */
+.about-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-content: flex-start;
+}
+
+/* Tag individual: pill con fondo sutil, escala y brillo al hover */
+.tag {
+  background-color: #f5f0e8;
+  color: #1a1a1a;
+  font-family: 'Syne', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 500;
+  padding: 8px 18px;
+  border-radius: 50px;
+  border: 1px solid rgba(214,140,0,0.2);
+  cursor: default;
+  transition: transform 0.2s ease, background-color 0.2s ease,
+              box-shadow 0.2s ease;
+  opacity: 0;
+  transform: translateY(12px);
+}
+.tag.visible {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.4s ease, transform 0.4s ease,
+              background-color 0.2s ease, box-shadow 0.2s ease;
+}
+.tag:hover {
+  background-color: #D68C00;
+  color: #1a1a1a;
+  transform: translateY(-3px) !important;
+  box-shadow: 0 6px 16px rgba(214,140,0,0.3);
+}
+
+
+/* ============================================================
+   SECCIÓN PROYECTOS
+   Fondo crema (#faf9f6), grid de 3 columnas para las tarjetas
+============================================================ */
+.projects {
+  background-color: #faf9f6;
+  padding: 100px 0;
+}
+
+/* Grid de 3 columnas iguales para tarjetas de proyecto */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+  margin-bottom: 48px;
+}
+
+/* Tarjeta de proyecto: fondo blanco, bordes redondeados, sombra */
+.project-card {
+  background-color: #ffffff;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.06);
+  border: 1px solid rgba(0,0,0,0.05);
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
+              box-shadow 0.35s ease;
+  opacity: 0;
+  transform: translateY(30px);
+}
+.project-card.visible {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.5s ease, transform 0.5s ease,
+              box-shadow 0.35s ease;
+}
+
+/* Elevación pronunciada de la tarjeta al hover */
+.project-card:hover {
+  transform: translateY(-10px) !important;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.12);
+}
+
+/* Tarjeta destacada con borde de acento */
+.project-card--featured {
+  border-color: rgba(214,140,0,0.4);
+  border-width: 2px;
+}
+
+/* Contenedor de la imagen relativo para posicionar overlay y badge */
+.card-image-wrap {
+  position: relative;
+  overflow: hidden;
+}
+
+/* Imagen de proyecto con zoom suave al hover de la tarjeta */
+.card-img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.5s ease;
+}
+.project-card:hover .card-img {
+  transform: scale(1.06);
+}
+
+/* Overlay oscuro que aparece al hover con botón "Ver proyecto" */
+.card-overlay {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(26,26,26,0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.project-card:hover .card-overlay {
+  opacity: 1;
+}
+
+/* Botón dentro del overlay */
+.card-overlay-btn {
+  font-family: 'Syne', sans-serif;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: #faf9f6;
+  border: 2px solid #D68C00;
+  padding: 10px 24px;
+  border-radius: 50px;
+  transition: background-color 0.2s ease, color 0.2s ease;
+  transform: translateY(8px);
+  transition: transform 0.3s ease, background-color 0.2s ease;
+}
+.project-card:hover .card-overlay-btn {
+  transform: translateY(0);
+}
+.card-overlay-btn:hover {
+  background-color: #D68C00;
+  color: #1a1a1a;
+}
+
+/* Badge/etiqueta sobre la imagen */
+.card-badge {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  background-color: rgba(250,249,246,0.9);
+  color: #1a1a1a;
+  font-family: 'Syne', sans-serif;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 4px 12px;
+  border-radius: 50px;
+  backdrop-filter: blur(4px);
+}
+.card-badge--accent {
+  background-color: #D68C00;
+  color: #1a1a1a;
+}
+
+/* Cuerpo de la tarjeta: título, descripción y meta */
+.card-body {
+  padding: 24px;
+}
+
+.card-title {
+  font-size: 1.1rem;
+  color: #1a1a1a;
+  margin-bottom: 8px;
+}
+
+.card-desc {
+  font-size: 0.875rem;
+  color: #666;
+  line-height: 1.65;
+  margin-bottom: 16px;
+}
+
+/* Meta info (año, categoría) en fila con separadores */
+.card-meta {
+  display: flex;
+  gap: 8px;
+  font-size: 0.75rem;
+  color: #aaa;
+  font-family: 'Syne', sans-serif;
+}
+
+/* Footer de proyectos centrado */
+.projects-footer {
+  text-align: center;
+}
+
+
+/* ============================================================
+   SECCIÓN HABILIDADES
+   Fondo blanco, cuatro tarjetas en fila con Flexbox
+============================================================ */
+.skills {
+  background-color: #ffffff;
+  padding: 100px 0;
+}
+
+/* Fila de cuatro tarjetas igualmente espaciadas */
+.skills-grid {
+  display: flex;
+  gap: 24px;
+}
+
+/* Tarjeta de habilidad individual */
+.skill-card {
+  flex: 1;
+  background-color: #faf9f6;
+  border: 1px solid rgba(0,0,0,0.07);
+  border-radius: 20px;
+  padding: 32px 28px;
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
+              box-shadow 0.35s ease,
+              border-color 0.2s ease;
+  opacity: 0;
+  transform: translateY(30px);
+}
+.skill-card.visible {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.5s ease, transform 0.5s ease,
+              box-shadow 0.35s ease;
+}
+.skill-card:hover {
+  transform: translateY(-8px) !important;
+  box-shadow: 0 16px 40px rgba(0,0,0,0.1);
+  border-color: rgba(214,140,0,0.4);
+}
+
+/* Ícono grande de la habilidad */
+.skill-icon {
+  font-size: 2rem;
+  margin-bottom: 16px;
+  display: block;
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.skill-card:hover .skill-icon {
+  transform: scale(1.2) rotate(-5deg);
+}
+
+/* Nombre de la habilidad */
+.skill-name {
+  font-size: 1rem;
+  color: #1a1a1a;
+  margin-bottom: 8px;
+}
+
+/* Descripción breve de la habilidad */
+.skill-desc {
+  font-size: 0.8rem;
+  color: #777;
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+/* Barra de progreso de la habilidad */
+.skill-bar {
+  height: 4px;
+  background-color: rgba(26,26,26,0.1);
+  border-radius: 4px;
+  overflow: hidden;
+  margin-bottom: 6px;
+}
+
+/* Relleno de la barra (ancho definido inline en el HTML) */
+.skill-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #D68C00, #0200D6);
+  border-radius: 4px;
+  transition: width 1s ease;
+}
+
+/* Porcentaje numérico */
+.skill-pct {
+  font-family: 'Syne', sans-serif;
+  font-size: 0.7rem;
+  color: #aaa;
+  font-weight: 600;
+}
+
+
+/* ============================================================
+   SECCIÓN CONTACTO
+   Fondo crema (#faf9f6), dos columnas: texto izquierda, form derecha
+============================================================ */
+.contact {
+  background-color: #faf9f6;
+  padding: 100px 0;
+}
+
+/* Grid de dos columnas para el contacto */
+.contact-grid {
+  display: flex;
+  gap: 80px;
+  align-items: flex-start;
+}
+
+/* Columna de texto izquierda */
+.contact-text {
+  flex: 1;
+  padding-top: 20px;
+}
+
+/* Título grande impactante del bloque de contacto */
+.contact-title {
+  font-size: clamp(2.5rem, 4vw, 3.5rem);
+  color: #1a1a1a;
+  margin-bottom: 24px;
+  font-weight: 800;
+}
+
+.contact-desc {
+  font-size: 1.05rem;
+  color: #555;
+  line-height: 1.75;
+  margin-bottom: 36px;
+  max-width: 380px;
+}
+
+/* Lista de datos de contacto (email, ubicación, tiempo de respuesta) */
+.contact-info {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.contact-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 0.9rem;
+  color: #444;
+}
+
+.contact-icon {
+  width: 40px;
+  height: 40px;
+  background-color: rgba(214,140,0,0.1);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+
+/* Columna derecha: tarjeta del formulario */
+.contact-form-wrap {
+  flex: 1;
+  background-color: #ffffff;
+  border-radius: 24px;
+  padding: 48px 44px;
+  box-shadow: 0 8px 40px rgba(0,0,0,0.08);
+  border: 1px solid rgba(0,0,0,0.05);
+}
+
+/* Grupo de formulario: etiqueta + input apilados verticalmente */
+.form-group {
+  margin-bottom: 24px;
+}
+
+.form-label {
+  display: block;
+  font-family: 'Syne', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #1a1a1a;
+  letter-spacing: 0.04em;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+}
+
+/* Input y textarea comparten los mismos estilos base */
+.form-input {
+  width: 100%;
+  padding: 14px 18px;
+  border: 2px solid rgba(0,0,0,0.1);
+  border-radius: 12px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.95rem;
+  color: #1a1a1a;
+  background-color: #faf9f6;
+  outline: none;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+.form-input::placeholder {
+  color: #bbb;
+}
+
+/* Efecto de foco: borde dorado y sombra sutil */
+.form-input:focus {
+  border-color: #D68C00;
+  box-shadow: 0 0 0 4px rgba(214,140,0,0.12);
+  background-color: #ffffff;
+}
+
+/* Textarea: altura fija con scroll si necesario */
+.form-textarea {
+  resize: vertical;
+  min-height: 130px;
+}
+
+/* Mensaje de éxito tras envío (oculto por defecto) */
+.form-success {
+  display: none;
+  text-align: center;
+  padding: 20px;
+  background-color: rgba(2,0,214,0.06);
+  border: 1px solid rgba(2,0,214,0.2);
+  border-radius: 12px;
+  color: #0200D6;
+  font-family: 'Syne', sans-serif;
+  font-weight: 600;
+  margin-top: 16px;
+}
+.form-success.visible {
+  display: block;
+}
+
+
+/* ============================================================
+   FOOTER
+   Fondo oscuro (#000000) para contrastar con el resto de la página.
+   Organizado en brand arriba y copyright + redes abajo.
+============================================================ */
+.footer {
+  background-color: #000000;
+  padding: 60px 0 40px;
+}
+
+.footer-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 40px;
+}
+
+/* Sección superior del footer: logo y tagline */
+.footer-brand {
+  margin-bottom: 40px;
+}
+
+.footer-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: #faf9f6;
+}
+
+/* Caja de logo pequeña para el footer */
+.logo-box--sm {
+  width: 36px;
+  height: 36px;
+  background-color: #D68C00;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 1.1rem;
+  color: #000000;
+}
+
+.footer-tagline {
+  color: rgba(255,255,255,0.4);
+  font-size: 0.85rem;
+  line-height: 1.7;
+}
+
+/* Línea divisora horizontal del footer */
+.footer-divider {
+  height: 1px;
+  background-color: rgba(255,255,255,0.08);
+  margin-bottom: 32px;
+}
+
+/* Fila inferior: copyright a la izquierda, redes a la derecha */
+.footer-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.footer-copy {
+  font-size: 0.8rem;
+  color: rgba(255,255,255,0.3);
+}
+
+/* Fila horizontal de enlaces de redes sociales */
+.social-links {
+  display: flex;
+  gap: 8px;
+}
+
+/* Enlace individual de red social con ícono en pill */
+.social-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 50px;
+  background-color: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.08);
+  color: rgba(255,255,255,0.5);
+  font-family: 'Syne', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 600;
+  transition: background-color 0.25s ease,
+              color 0.25s ease,
+              transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1),
+              border-color 0.25s ease;
+}
+
+/* Al hover: se ilumina con el color de acento */
+.social-link:hover {
+  background-color: #D68C00;
+  color: #000000;
+  border-color: #D68C00;
+  transform: translateY(-4px);
+}
+
+/* Ícono de dos letras dentro del enlace de red social */
+.social-icon {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+}
+
+
+/* ============================================================
+   ANIMACIONES DE ENTRADA (Intersection Observer)
+   Las tarjetas y elementos se hacen visibles cuando entran
+   en el viewport, creando un efecto de aparición progresiva
+============================================================ */
+
+/* Retraso escalonado para tarjetas de habilidad */
+.skill-card:nth-child(1) { transition-delay: 0s; }
+.skill-card:nth-child(2) { transition-delay: 0.1s; }
+.skill-card:nth-child(3) { transition-delay: 0.2s; }
+.skill-card:nth-child(4) { transition-delay: 0.3s; }
+
+/* Retraso escalonado para tarjetas de proyecto */
+.project-card:nth-child(1) { transition-delay: 0s; }
+.project-card:nth-child(2) { transition-delay: 0.12s; }
+.project-card:nth-child(3) { transition-delay: 0.24s; }
+
+
+/* ============================================================
+   RESPONSIVE: TABLETAS (max-width: 900px)
+   Ajusta los grids de 3/4 columnas a menos columnas o una sola
+============================================================ */
+@media (max-width: 900px) {
+
+  .section-inner {
+    padding: 0 24px;
+  }
+
+  /* Hero: apilar columnas verticalmente */
+  .hero-inner {
+    flex-direction: column-reverse;
+    gap: 40px;
+    padding: 0 24px;
+    text-align: center;
+  }
+  .hero-text { flex: none; }
+  .hero-actions { justify-content: center; }
+  .hero-stats { justify-content: center; }
+  .hero-desc { margin: 0 auto 36px; }
+  .scroll-hint { display: none; }
+  .hero-badge { margin: 0 24px 32px; }
+  .hero-ring { width: 310px; height: 310px; }
+  .hero-photo { width: 260px; height: 260px; }
+
+  /* Proyectos: 2 columnas en tableta */
+  .projects-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* Habilidades: 2 columnas */
+  .skills-grid {
+    flex-wrap: wrap;
+  }
+  .skill-card {
+    flex: 0 0 calc(50% - 12px);
+  }
+
+  /* Contacto: apilar */
+  .contact-grid {
+    flex-direction: column;
+    gap: 40px;
+  }
+  .contact-form-wrap {
+    padding: 36px 28px;
+  }
+
+  /* Sobre mí: apilar */
+  .about-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  /* Footer: centrar */
+  .footer-bottom {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+}
+
+
+/* ============================================================
+   RESPONSIVE: MÓVIL (max-width: 600px)
+   Ajusta tamaños, oculta nav desktop y muestra hamburguesa
+============================================================ */
+@media (max-width: 600px) {
+
+  /* Header: ocultar nav de escritorio, mostrar botón hamburguesa */
+  .nav {
+    display: none;
+  }
+  .nav-toggle {
+    display: flex;
+  }
+  .header-inner {
+    padding: 0 20px;
+  }
+
+  .section-inner {
+    padding: 0 20px;
+  }
+
+  .hero { padding: 40px 0 60px; }
+  .hero-badge { margin: 0 20px 28px; font-size: 0.7rem; }
+  .hero-photo { width: 220px; height: 220px; }
+  .hero-ring { width: 260px; height: 260px; }
+  .hero-float-card { display: none; }
+
+  /* Proyectos: 1 columna en móvil */
+  .projects-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Habilidades: 1 columna en móvil */
+  .skill-card {
+    flex: 0 0 100%;
+  }
+
+  /* Redes sociales: reducir texto */
+  .social-link span:last-child {
+    display: none;
+  }
+  .social-link {
+    padding: 8px 12px;
+  }
+
+  /* Ajustar padding de secciones para móvil */
+  .about, .projects, .skills, .contact {
+    padding: 60px 0;
+  }
+
+  .contact-form-wrap {
+    padding: 28px 20px;
+  }
+}
